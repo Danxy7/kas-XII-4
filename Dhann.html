@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kas XII-4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background: #0d0f1a;
+  color: #e0e0e5;
+}
+
+header {
+  background: #1b1f34;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.5);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+header .logo {
+  width:40px; height:40px;
+  display:flex; align-items:center; justify-content:center;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: #141826;
+  padding: 12px;
+}
+
+nav button {
+  border: none;
+  background: #1f2235;
+  color: #b0b0c1;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+nav button.active { background: #3f51b5; color: #fff; box-shadow: 0 0 10px rgba(63,81,181,0.5); }
+nav button:hover { transform: scale(1.05); }
+
+.container {
+  max-width: 750px;
+  margin: 20px auto;
+  background: #1b1f34;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+}
+
+input, button { width: 100%; margin: 8px 0; padding: 12px; border-radius: 12px; border: none; font-size: 1em; }
+
+input { background: #24284a; color: #e0e0e5; border: 1px solid #3a3f5c; transition: 0.3s; }
+input:focus { outline:none; border-color:#3f51b5; box-shadow:0 0 8px rgba(63,81,181,0.5); }
+
+button.submit {
+  background: #3f51b5; color: white; font-weight: 600; cursor: pointer; transition: all 0.3s ease;
+}
+button.submit:hover { transform: scale(1.03); box-shadow:0 0 12px rgba(63,81,181,0.5); }
+
+.summary {
+  display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;
+  justify-content: flex-start;
+}
+
+.card {
+  flex: 1; min-width: 160px; background: rgba(30,33,54,0.9); 
+  border-radius:14px; padding:20px; box-shadow:0 0 20px rgba(63,81,181,0.3); 
+  display:flex; flex-direction:column; align-items:flex-start; gap:8px; transition:0.3s;
+}
+.card:hover { transform:translateY(-3px); box-shadow:0 0 25px rgba(63,81,181,0.5); }
+
+.card .icon {
+  width:24px; height:24px; border-radius:6px; margin-bottom:8px;
+}
+
+.card h4 { font-size:0.85em; color:#c0c0d0; margin:0; }
+.card h3 { font-size:1.4em; font-weight:600; color:#fff; margin:0; transition: all 0.5s ease; }
+
+.glow {
+  animation: glowAnim 0.8s ease;
+}
+
+@keyframes glowAnim {
+  0% { text-shadow: 0 0 0px #fff; }
+  50% { text-shadow: 0 0 12px #fff; }
+  100% { text-shadow: 0 0 0px #fff; }
+}
+
+.table-wrapper { width:100%; overflow-x:auto; margin-top:15px; border-radius:12px; }
+table { width:100%; border-collapse: collapse; min-width: 600px; }
+th, td { padding:12px 10px; text-align:center; font-size:0.95em; }
+th { background:#3f51b5; color:#fff; }
+td { background:#1e2136; border-bottom:1px solid #3a3f5c; }
+
+.reset-btn {
+  background:#b53f3f; color:#fff; border-radius:12px; padding:12px; margin-top:20px;
+  font-weight:bold; cursor:pointer; transition:0.3s;
+}
+.reset-btn:hover { transform:scale(1.05); box-shadow:0 0 15px rgba(181,63,63,0.5); }
+
+@media screen and (max-width: 768px) {
+  .summary { flex-direction: column; gap:15px; }
+  nav button { padding:8px 12px; font-size:0.9em; }
+  .container { margin:15px; padding:20px; }
+  th, td { padding:10px 8px; font-size:0.85em; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="#fff">
+      <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zM12 20c-4.418 0-8-3.582-8-8s3.582-8 8-8c4.418 0 8 3.582 8 8s-3.582 8-8 8z"/>
+      <path d="M12 6a6 6 0 100 12 6 6 0 000-12z"/>
+    </svg>
+  </div>
+  <div style="font-weight:600; font-size:1.3em; color:#e0e0e5;">Kas XII-4</div>
+</header>
+
+<nav>
+  <button id="btnDashboard" class="active" onclick="tampilkanHalaman('dashboard')">Dashboard</button>
+  <button id="btnInput" onclick="tampilkanHalaman('input')">Isi Data</button>
+</nav>
+
+<div id="dashboard" class="container">
+  <div class="summary">
+    <div class="card" style="border-left:4px solid #3f51b5;">
+      <div class="icon" style="background:#3f51b5;"></div>
+      <h4>Total Masuk</h4>
+      <h3 id="totalMasuk">Rp 0</h3>
+    </div>
+    <div class="card" style="border-left:4px solid #f44336;">
+      <div class="icon" style="background:#f44336;"></div>
+      <h4>Total Keluar</h4>
+      <h3 id="totalKeluar">Rp 0</h3>
+    </div>
+    <div class="card" style="border-left:4px solid #4caf50;">
+      <div class="icon" style="background:#4caf50;"></div>
+      <h4>Sisa Kas</h4>
+      <h3 id="sisaKas">Rp 0</h3>
+    </div>
+  </div>
+
+  <div class="table-wrapper">
+    <table id="dataTable">
+      <thead><tr><th>Tanggal</th><th>Nama</th><th>Keterangan</th><th>Masuk</th><th>Keluar</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <button class="reset-btn" onclick="resetData()">Reset Data</button>
+</div>
+
+<div id="input" class="container" style="display:none;">
+  <h3 style="text-align:left; margin-bottom:12px;">Tambah Data Kas</h3>
+  <input type="text" id="nama" placeholder="Nama" required>
+  <input type="text" id="keterangan" placeholder="Keterangan" required>
+  <input type="text" id="masuk" placeholder="Pemasukan (Rp)" required oninput="formatRupiah(this)">
+  <input type="text" id="keluar" placeholder="Pengeluaran (Rp)" required oninput="formatRupiah(this)">
+  <button class="submit" onclick="simpanLocal()">Simpan Lokal</button>
+  <button class="submit" style="background:#3fa1ff;" onclick="simpanSpreadsheet()">Simpan ke Spreadsheet</button>
+</div>
+
+<script>
+const sheetURL = "https://script.google.com/macros/s/AKfycbyPT5eAMxuDlIwLreOkUfeDI1r0tLmxZOu6BHFOVI9uGMonGKMTU9WTT8Yxi8MhECuv/exec";
+
+function tampilkanHalaman(halaman){
+  document.getElementById('dashboard').style.display = halaman==='dashboard'?'block':'none';
+  document.getElementById('input').style.display = halaman==='input'?'block':'none';
+  document.getElementById('btnDashboard').classList.toggle('active', halaman==='dashboard');
+  document.getElementById('btnInput').classList.toggle('active', halaman==='input');
+  if(halaman==='dashboard') tampilkanData();
+}
+
+function formatRupiah(el){ let angka=el.value.replace(/[^\d]/g,''); el.value=angka.replace(/\B(?=(\d{3})+(?!\d))/g,"."); }
+function ambilAngka(teks){ return parseInt(teks.replace(/\./g,''))||0; }
+
+function simpanLocal(){
+  const nama=document.getElementById('nama').value;
+  const ket=document.getElementById('keterangan').value;
+  const masuk=ambilAngka(document.getElementById('masuk').value);
+  const keluar=ambilAngka(document.getElementById('keluar').value);
+  if(!nama || !ket) return alert("Isi semua kolom dulu!");
+  
+  const data = JSON.parse(localStorage.getItem('kasXII4'))||[];
+  const newData = { tanggal: new Date().toLocaleString(), nama, ket, masuk, keluar };
+  data.push(newData);
+  localStorage.setItem('kasXII4', JSON.stringify(data));
+  alert("✅ Data disimpan lokal!");
+  tampilkanData(true); // panggil dengan animasi glow
+}
+
+function simpanSpreadsheet(){
+  const nama=document.getElementById('nama').value;
+  const ket=document.getElementById('keterangan').value;
+  const masuk=ambilAngka(document.getElementById('masuk').value);
+  const keluar=ambilAngka(document.getElementById('keluar').value);
+  if(!nama || !ket) return alert("Isi semua kolom dulu!");
+  
+  fetch(`${sheetURL}?nama=${encodeURIComponent(nama)}&keterangan=${encodeURIComponent(ket)}&masuk=${masuk}&keluar=${keluar}`)
+  .then(res=>res.text())
+  .then(()=>{
+    simpanLocal();
+    alert("✅ Data berhasil dikirim ke Spreadsheet!");
+  })
+  .catch(()=>alert("❌ Gagal kirim ke Spreadsheet!"));
+}
+
+function tampilkanData(glow=false){
+  const data = JSON.parse(localStorage.getItem('kasXII4'))||[];
+  const tbody = document.querySelector('#dataTable tbody');
+  tbody.innerHTML = "";
+  let totalMasuk = 0, totalKeluar = 0;
+
+  data.forEach(row=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${row.tanggal}</td><td>${row.nama}</td><td>${row.ket}</td><td>Rp ${row.masuk.toLocaleString("id-ID")}</td><td>Rp ${row.keluar.toLocaleString("id-ID")}</td>`;
+    tbody.appendChild(tr);
+    totalMasuk += Number(row.masuk) || 0;
+    totalKeluar += Number(row.keluar) || 0;
+  });
+
+  const elMasuk = document.getElementById('totalMasuk');
+  const elKeluar = document.getElementById('totalKeluar');
+  const elSisa = document.getElementById('sisaKas');
+
+  elMasuk.innerText = "Rp " + totalMasuk.toLocaleString("id-ID");
+  elKeluar.innerText = "Rp " + totalKeluar.toLocaleString("id-ID");
+  elSisa.innerText = "Rp " + (totalMasuk - totalKeluar).toLocaleString("id-ID");
+
+  if(glow){
+    [elMasuk, elKeluar, elSisa].forEach(el=>{
+      el.classList.add('glow');
+      setTimeout(()=>el.classList.remove('glow'), 800);
+    });
+  }
+}
+
+function resetData(){
+  if(confirm("Yakin mau hapus semua data?")){
+    localStorage.removeItem('kasXII4');
+    tampilkanData();
+    alert("🗑️ Semua data berhasil dihapus!");
+  }
+}
+
+window.onload = tampilkanData;
+</script>
+
+</body>
+</html>
